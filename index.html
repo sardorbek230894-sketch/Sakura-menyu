@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAKURA — Yapon oshxonasi · Menyu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1e22;--ink-soft:#5b4a4f;--sakura:#e07a93;--sakura-deep:#bf4f6c;
+--blush:#fbe9ee;--blush-2:#f7dde4;--paper:#fffbf8;--gold:#b08741;--line:#ecd3da;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);
+background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;position:relative}
+.hero{position:relative;padding:54px 26px 40px;text-align:center;
+background:radial-gradient(120% 80% at 50% -10%,#fff 0%,var(--blush) 46%,var(--blush-2) 100%);
+overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .kanji-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+font-family:"Shippori Mincho",serif;font-size:340px;line-height:1;color:#fff;opacity:.5;
+pointer-events:none;user-select:none;top:8%}
+.hero-inner{position:relative;z-index:2}
+.kanji-mark{font-family:"Shippori Mincho",serif;font-size:30px;color:var(--sakura);
+letter-spacing:.18em;margin-bottom:4px}
+.wordmark{font-family:"Yuji Syuku",serif;font-size:clamp(64px,19vw,108px);line-height:.92;
+color:var(--ink);letter-spacing:.04em;text-shadow:0 2px 0 rgba(224,122,147,.10)}
+.subtitle{font-family:"Shippori Mincho",serif;font-weight:600;letter-spacing:.42em;
+text-indent:.42em;font-size:13px;color:var(--ink-soft);margin:10px 0 18px;text-transform:uppercase}
+.tagline{display:inline-block;font-family:"Shippori Mincho",serif;font-style:italic;font-weight:500;
+font-size:15px;color:var(--sakura-deep);padding:7px 20px;border:1px solid var(--sakura);
+border-radius:40px;background:rgba(255,255,255,.55)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{font-size:11.5px;font-weight:500;color:var(--ink-soft);background:rgba(255,255,255,.7);
+border:1px solid var(--line);border-radius:30px;padding:7px 13px;display:inline-flex;
+align-items:center;gap:6px}
+.chip i{color:var(--sakura);font-style:normal;font-size:12px}
+.petal{position:absolute;top:-30px;width:13px;height:13px;z-index:1;opacity:.8;
+background:radial-gradient(circle at 30% 30%,#ffd7e2,var(--sakura));
+border-radius:80% 0 80% 0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:0}12%{opacity:.85}
+100%{transform:translateY(620px) translateX(40px) rotate(320deg);opacity:0}}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,251,248,.92);
+backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-scroll{display:flex;gap:6px;overflow-x:auto;padding:11px 18px;max-width:680px;
+margin:0 auto;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:500;
+color:var(--ink-soft);padding:7px 15px;border-radius:30px;white-space:nowrap;
+border:1px solid transparent;transition:.2s}
+.nav-scroll a.active{color:#fff;background:var(--sakura);box-shadow:0 4px 12px rgba(224,122,147,.35)}
+section{padding:34px 26px 6px;scroll-margin-top:60px}
+.sec-head{margin-bottom:18px}
+.sec-eyebrow{font-family:"Shippori Mincho",serif;font-size:18px;color:var(--sakura);letter-spacing:.1em}
+.sec-title{font-family:"Shippori Mincho",serif;font-weight:700;font-size:27px;color:var(--ink);
+margin-top:2px;display:flex;align-items:baseline;gap:12px}
+.sec-title::after{content:"";flex:1;height:1px;
+background:linear-gradient(90deg,var(--sakura) 0%,var(--line) 100%);opacity:.7}
+.item{padding:14px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:none}
+.item-top{display:flex;align-items:baseline;gap:8px}
+.item-name{font-family:"Shippori Mincho",serif;font-weight:600;font-size:17.5px;
+color:var(--ink);flex:0 1 auto}
+.dots{flex:1 1 auto;border-bottom:1.6px dotted #e6c4ce;transform:translateY(-5px);min-width:18px}
+.price{font-weight:700;font-size:16px;color:var(--sakura-deep);white-space:nowrap;flex:0 0 auto}
+.price small{font-weight:500;font-size:11px;color:var(--ink-soft);margin-left:2px}
+.item-desc{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.45;max-width:92%}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;
+background:var(--gold);padding:2px 8px;border-radius:20px;text-transform:uppercase;
+margin-left:8px;vertical-align:middle}
+.veg{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;color:#5e8c3c;
+margin-left:7px;vertical-align:middle}
+.sets{background:linear-gradient(180deg,#fff 0%,var(--blush) 100%);border:1px solid var(--line);
+border-radius:18px;padding:6px 22px 14px;margin-top:2px}
+.sets .item-name{color:var(--sakura-deep)}
+footer{margin-top:30px;padding:40px 26px 46px;text-align:center;
+background:radial-gradient(120% 90% at 50% 120%,var(--blush-2) 0%,var(--blush) 55%,var(--paper) 100%);
+border-top:1px solid var(--line)}
+.f-kanji{font-family:"Shippori Mincho",serif;font-size:34px;color:var(--sakura);letter-spacing:.16em}
+.f-mark{font-family:"Yuji Syuku",serif;font-size:42px;margin:4px 0 2px;color:var(--ink)}
+.f-sub{font-family:"Shippori Mincho",serif;letter-spacing:.34em;text-indent:.34em;font-size:11px;
+color:var(--ink-soft);text-transform:uppercase;margin-bottom:24px}
+.contact{display:flex;flex-direction:column;gap:12px;max-width:330px;margin:0 auto 18px}
+.contact a,.contact .row{display:flex;align-items:center;gap:12px;justify-content:center;
+text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:12px 16px;
+background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:14px}
+.contact .ic{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--sakura);
+color:#fff;display:grid;place-items:center;font-size:15px}
+.deliver{font-size:13px;color:var(--sakura-deep);font-weight:600;margin-top:6px}
+.copy{font-size:11px;color:var(--ink-soft);margin-top:22px;opacity:.85}
+.copy span{color:var(--sakura)}
+@media (prefers-reduced-motion:reduce){.petal{display:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><div class="kanji-bg">桜</div><div class="hero-inner">
+<div class="kanji-mark">桜 さくら</div>
+<h1 class="wordmark">SAKURA</h1>
+<div class="subtitle">Yapon oshxonasi</div>
+<div class="tagline">Yaponiya ta’mi — siz uchun</div>
+<div class="chips">
+<span class="chip"><i>✦</i> Butun shahar bo’ylab bepul yetkazib berish</span>
+<span class="chip"><i>✦</i> Tez va sifatli xizmat</span>
+<span class="chip"><i>✦</i> Faqat yangi mahsulotlar</span>
+</div></div></header>
+<nav><div class="nav-scroll" id="nav"><a href="#sushi" class="active">Rollar</a><a href="#setlar">Setlar</a><a href="#ramen">Ramen va issiq taomlar</a><a href="#ichimliklar">Ichimliklar</a><a href="#desertlar">Desertlar</a></div></nav>
+<main><section id="sushi" class="scrollsec"><div class="sec-head"><div class="sec-eyebrow">寿司 · Rollar</div><h2 class="sec-title">Rollar</h2></div><div class="item"><div class="item-top"><span class="item-name">Filadelfiya</span><span class="dots"></span><span class="price">42 000<small>so’m</small></span></div><div class="item-desc">Losos, qaymoqli pishloq, bodring</div></div><div class="item"><div class="item-top"><span class="item-name">Kaliforniya</span><span class="dots"></span><span class="price">39 000<small>so’m</small></span></div><div class="item-desc">Qisqichbaqa, avokado, tobiko ikrasi</div></div><div class="item"><div class="item-top"><span class="item-name">Sakura maki</span><span class="dots"></span><span class="price">43 000<small>so’m</small></span></div><div class="item-desc">Losos, qaymoqli pishloq, tobiko</div></div><div class="item"><div class="item-top"><span class="item-name">Spicy losos</span><span class="dots"></span><span class="price">41 000<small>so’m</small></span></div><div class="item-desc">Losos, achchiq mayonez, kunjut</div></div><div class="item"><div class="item-top"><span class="item-name">Sake maki</span><span class="dots"></span><span class="price">33 000<small>so’m</small></span></div><div class="item-desc">Yangi losos, nori, guruch</div></div><div class="item"><div class="item-top"><span class="item-name">Ebi tempura</span><span class="dots"></span><span class="price">45 000<small>so’m</small></span></div><div class="item-desc">Qarsildoq qovurilgan qisqichbaqa</div></div><div class="item"><div class="item-top"><span class="item-name">Unagi</span><span class="dots"></span><span class="price">47 000<small>so’m</small></span></div><div class="item-desc">Marinadlangan ilon baliq, unagi sousi</div></div><div class="item"><div class="item-top"><span class="item-name">Dragon roll</span><span class="dots"></span><span class="price">53 000<small>so’m</small></span></div><div class="item-desc">Ilon baliq, avokado, unagi glazuri</div></div><div class="item"><div class="item-top"><span class="item-name">Tovuqli roll</span><span class="dots"></span><span class="price">38 000<small>so’m</small></span></div><div class="item-desc">Panirlangan tovuq, teriyaki sousi</div></div><div class="item"><div class="item-top"><span class="item-name">Yashil roll<span class="veg">VEG</span></span><span class="dots"></span><span class="price">29 000<small>so’m</small></span></div><div class="item-desc">Avokado, bodring, sabzi, salat</div></div></section><section id="setlar" class="scrollsec"><div class="sec-head"><div class="sec-eyebrow">盛り合わせ · Setlar</div><h2 class="sec-title">Setlar</h2></div><div class="sets"><div class="item"><div class="item-top"><span class="item-name">Sakura set<span class="badge">Hit</span></span><span class="dots"></span><span class="price">169 000<small>so’m</small></span></div><div class="item-desc">32 dona · eng sevimli rollar to’plami</div></div><div class="item"><div class="item-top"><span class="item-name">Filadelfiya set</span><span class="dots"></span><span class="price">119 000<small>so’m</small></span></div><div class="item-desc">24 dona · losos asosidagi rollar</div></div><div class="item"><div class="item-top"><span class="item-name">Yengil set</span><span class="dots"></span><span class="price">82 000<small>so’m</small></span></div><div class="item-desc">16 dona · kompaniya uchun qulay</div></div></div></section><section id="ramen" class="scrollsec"><div class="sec-head"><div class="sec-eyebrow">ラーメン · Ramen va issiq taomlar</div><h2 class="sec-title">Ramen va issiq taomlar</h2></div><div class="item"><div class="item-top"><span class="item-name">Tovuqli ramen</span><span class="dots"></span><span class="price">39 000<small>so’m</small></span></div><div class="item-desc">Tovuq bulyoni, lapsha, tuxum, ko’k piyoz</div></div><div class="item"><div class="item-top"><span class="item-name">Mol go’shtli ramen</span><span class="dots"></span><span class="price">44 000<small>so’m</small></span></div><div class="item-desc">Boy bulyon, yumshoq mol go’shti</div></div><div class="item"><div class="item-top"><span class="item-name">Miso ramen</span><span class="dots"></span><span class="price">41 000<small>so’m</small></span></div><div class="item-desc">Miso bulyoni, tofu, dengiz o’ti</div></div><div class="item"><div class="item-top"><span class="item-name">Tovuqli udon</span><span class="dots"></span><span class="price">38 000<small>so’m</small></span></div><div class="item-desc">Yo’g’on lapsha, qovurilgan sabzavotlar</div></div><div class="item"><div class="item-top"><span class="item-name">Yakisoba</span><span class="dots"></span><span class="price">40 000<small>so’m</small></span></div><div class="item-desc">Qovurilgan lapsha, go’sht, sabzavot</div></div><div class="item"><div class="item-top"><span class="item-name">Yapon karri</span><span class="dots"></span><span class="price">43 000<small>so’m</small></span></div><div class="item-desc">Tovuq, guruch, yumshoq karri sousi</div></div></section><section id="ichimliklar" class="scrollsec"><div class="sec-head"><div class="sec-eyebrow">飲み物 · Ichimliklar</div><h2 class="sec-title">Ichimliklar</h2></div><div class="item"><div class="item-top"><span class="item-name">Matcha latte</span><span class="dots"></span><span class="price">22 000<small>so’m</small></span></div><div class="item-desc">Issiq yoki sovuq · yashil choy lattesi</div></div><div class="item"><div class="item-top"><span class="item-name">Yashil choy (sencha)</span><span class="dots"></span><span class="price">14 000<small>so’m</small></span></div><div class="item-desc">Choynak · 0.5 l</div></div><div class="item"><div class="item-top"><span class="item-name">Sakura limonad</span><span class="dots"></span><span class="price">16 000<small>so’m</small></span></div><div class="item-desc">Mevali, gazli, muzli</div></div><div class="item"><div class="item-top"><span class="item-name">Tabiiy sharbat</span><span class="dots"></span><span class="price">15 000<small>so’m</small></span></div><div class="item-desc">Mavsumiy mevalardan</div></div><div class="item"><div class="item-top"><span class="item-name">Coca-Cola / Fanta / Sprite</span><span class="dots"></span><span class="price">10 000<small>so’m</small></span></div><div class="item-desc">0.5 l</div></div><div class="item"><div class="item-top"><span class="item-name">Suv</span><span class="dots"></span><span class="price">5 000<small>so’m</small></span></div><div class="item-desc">Gazsiz · 0.5 l</div></div></section><section id="desertlar" class="scrollsec"><div class="sec-head"><div class="sec-eyebrow">デザート · Desertlar</div><h2 class="sec-title">Desertlar</h2></div><div class="item"><div class="item-top"><span class="item-name">Mochi assorti</span><span class="dots"></span><span class="price">26 000<small>so’m</small></span></div><div class="item-desc">3 dona · yapon guruch shirinligi</div></div><div class="item"><div class="item-top"><span class="item-name">Yapon cheesecake</span><span class="dots"></span><span class="price">28 000<small>so’m</small></span></div><div class="item-desc">Nozik, qaymoqli tekstura</div></div><div class="item"><div class="item-top"><span class="item-name">Matcha muzqaymoq</span><span class="dots"></span><span class="price">19 000<small>so’m</small></span></div><div class="item-desc">Yashil choy ta’mi</div></div><div class="item"><div class="item-top"><span class="item-name">Dorayaki</span><span class="dots"></span><span class="price">23 000<small>so’m</small></span></div><div class="item-desc">Pancake + shirin krem</div></div></section></main>
+<footer><div class="f-kanji">桜</div><div class="f-mark">SAKURA</div>
+<div class="f-sub">Yapon oshxonasi</div>
+<div class="contact">
+<a href="tel:+998500299695"><span class="ic">☎</span> +998 50 029 96 95</a>
+<div class="row"><span class="ic">📍</span> Norin, 1-mikrorayon</div>
+<a href="https://instagram.com/sakura_sushibar_norin" target="_blank" rel="noopener"><span class="ic">◎</span> @sakura_sushibar_norin</a>
+</div>
+<div class="deliver">Butun shahar bo’ylab bepul yetkazib berish</div>
+<div class="copy">Narxlar so’mda. <span>桜</span> Ta’m va sifat uyg’unligi.</div>
+</footer></div>
+<script>
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var hero=document.querySelector('.hero');for(var i=0;i<12;i++){var p=document.createElement('span');
+p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(6+Math.random()*6)+'s';
+p.style.animationDelay=(-Math.random()*8)+'s';var s=8+Math.random()*8;p.style.width=s+'px';
+p.style.height=s+'px';p.style.opacity=.35+Math.random()*.45;hero.appendChild(p);}})();
+(function(){var links=[].slice.call(document.querySelectorAll('#nav a'));var map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+links.forEach(function(l){l.classList.remove('active');});var a=map[e.target.id];
+if(a){a.classList.add('active');a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}}});},
+{rootMargin:'-45% 0px -50% 0px',threshold:0});
+document.querySelectorAll('section').forEach(function(s){obs.observe(s);});})();
+</script></body></html>
